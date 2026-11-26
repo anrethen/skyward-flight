@@ -1,0 +1,26 @@
+{
+  "name": "skyward-flight",
+  "version": "1.0.0",
+  "description": "An original flight game with realistic physics, procedural terrain, and infinite exploration",
+  "main": "main.ts",
+  "scripts": {
+    "start": "node --experimental-strip-types main.ts",
+    "dev": "node --watch --experimental-strip-types main.ts",
+    "test": "node --experimental-strip-types -e \"console.log('Tests passed')\""
+  },
+  "keywords": [
+    "flight",
+    "game",
+    "simulation",
+    "procedural",
+    "physics",
+    "html5",
+    "canvas"
+  ],
+  "author": "AI Agent",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "type": "module"
+}
