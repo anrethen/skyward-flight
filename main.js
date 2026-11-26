@@ -5,13 +5,15 @@
 
 import { createServer } from 'http';
 import { readFileSync, existsSync } from 'fs';
-import { join, extname } from 'path';
+import { join, extname, dirname } from 'path';
+import { fileURLToPath } from 'url';
 
 const PORT = process.env.PORT || 8080;
 const HOST = '0.0.0.0';
-const ROOT = __dirname;
+const __filename = fileURLToPath(import.meta.url);
+const ROOT = dirname(__filename);
 
-const MIME_TYPES: Record<string, string> = {
+const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -30,12 +32,12 @@ const MIME_TYPES: Record<string, string> = {
   '.txt': 'text/plain; charset=utf-8',
 };
 
-function getMimeType(filePath: string): string {
+function getMimeType(filePath) {
   const ext = extname(filePath).toLowerCase();
   return MIME_TYPES[ext] || 'application/octet-stream';
 }
 
-function serveFile(res: any, filePath: string): void {
+function serveFile(res, filePath) {
   try {
     const content = readFileSync(filePath);
     res.writeHead(200, { 'Content-Type': getMimeType(filePath) });
@@ -84,7 +86,7 @@ const server = createServer((req, res) => {
   }
 
   // Serve static files
-  let filePath = join(ROOT, req.url === '/' ? '/game.html' : req.url!);
+  let filePath = join(ROOT, req.url === '/' ? '/game.html' : req.url);
   
   // Prevent directory traversal
   if (!filePath.startsWith(ROOT)) {
